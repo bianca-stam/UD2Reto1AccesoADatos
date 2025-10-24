@@ -26,7 +26,7 @@ public class Main {
 
             switch (opcion) {
                 case 1 : {
-                    System.out.println("Opción 1 elegida");
+                    System.out.println("Opción 1 elegida\nImprimiendo todos los datos...");
                     List<Automovil> recuperarAutos = operacion.obtenerTodos(); // Devuelve el array
                     for (Automovil autos : recuperarAutos) {
                     	System.out.println(autos);
@@ -60,6 +60,8 @@ public class Main {
                     Automovil nuevoAuto = new Automovil(matricula, fecha, marca, modelo);
                     operacion.insertar(nuevoAuto);
                     
+                    System.out.println("Insertado correctamente.");
+                    
                     break;
                 }
 				case 4 : {
@@ -79,6 +81,8 @@ public class Main {
                     
                     Automovil autoModificado = new Automovil(matricula, fecha, marca, modelo);
                     operacion.actualizar(autoModificado);
+
+                    System.out.println("Actualizado correctamente.");
 					
 					break;
 				}
@@ -88,17 +92,9 @@ public class Main {
                     System.out.println("Introduce la matricula del coche a eliminar:");
 					String matricula = sc.nextLine();
 					
-                    System.out.println("Introduce la fecha del permiso de circulación a eliminar: ");
-                    Date fecha = Date.valueOf(sc.nextLine());
+                    operacion.eliminar(matricula);
                     
-                    System.out.println("Introduce marca a eliminar: ");
-                    String marca = sc.nextLine();
-                    
-                    System.out.println("Introduce modelo a eliminar: ");
-                    String modelo = sc.nextLine();
-                    
-                    Automovil autoEliminado = new Automovil(matricula, fecha, marca, modelo);
-                    operacion.actualizar(autoEliminado);
+                    System.out.println("Eliminado correctamente.");
                     break;
                 }
             }
